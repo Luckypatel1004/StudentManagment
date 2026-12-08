@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <h1>🎓 Student Management</h1>
+    <div class="top-actions">
+        <button id="themeBtn" class="ghost" title="Toggle dark mode">🌙</button>
+        <button id="addBtn">+ Add Student</button>
+    </div>
+</header>
+
+<main>
+    <section class="stats">
+        <div class="stat"><span class="stat-label">Total Students</span><span class="stat-value" id="statTotal">0</span></div>
+        <div class="stat"><span class="stat-label">Average Marks</span><span class="stat-value" id="statAvg">0</span></div>
+        <div class="stat"><span class="stat-label">Top Scorer</span><span class="stat-value small" id="statTop">-</span></div>
+        <div class="stat"><span class="stat-label">Pass Rate</span><span class="stat-value" id="statPass">0%</span></div>
+    </section>
+
+    <section class="card">
+        <div class="toolbar">
+            <input type="text" id="search" placeholder="🔍 Search name, email or course...">
+            <select id="gradeFilter">
+                <option value="">All grades</option>
+                <option>A+</option><option>A</option><option>B</option>
+                <option>C</option><option>D</option><option>F</option>
+            </select>
+            <button id="exportBtn" class="secondary">⬇ Export CSV</button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th data-sort="id">ID</th>
+                    <th data-sort="name">Name</th>
+                    <th data-sort="course">Course</th>
+                    <th data-sort="marks">Marks</th>
+                    <th data-sort="marks">Grade</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody id="studentTable"></tbody>
+            </table>
+        </div>
+        <p id="emptyMsg" class="empty" hidden>No students found.</p>
+        <p id="countInfo" class="count"></p>
+    </section>
+</main>
+
+<dialog id="studentDialog">
+    <form id="studentForm">
+        <h2 id="formTitle">Add Student</h2>
+        <input type="hidden" id="studentId">
+
+        <label for="name">Name</label>
+        <input type="text" id="name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+
+        <label for="course">Course</label>
+        <input type="text" id="course" required>
+
+        <label for="marks">Marks (0-100)</label>
+        <input type="number" id="marks" min="0" max="100" step="0.01" required>
+
+        <div class="buttons">
+            <button type="button" id="cancelBtn" class="secondary">Cancel</button>
+            <button type="submit">Save</button>
+        </div>
+    </form>
+</dialog>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
